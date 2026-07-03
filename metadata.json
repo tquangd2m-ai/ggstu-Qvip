@@ -1,0 +1,6 @@
+{
+  "name": "Sequential AI Prompt & Google Docs Writer",
+  "description": "An AI pipeline that processes prompts, generates video with Veo, creates images, and manages structured flow processes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

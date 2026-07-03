@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Neo-brutalist Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #141414 #F2F1EE;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF9F5;
+  border-left: 2px solid #141414;
+  border-top: 2px solid #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #141414;
+  border: 2px solid #FAF9F5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
+
+/* Custom Google Sign-In Material Button Layouts */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  background-color: white;
+  background-image: none;
+  border: 1px solid #141414;
+  -webkit-border-radius: 0px;
+  border-radius: 0px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  color: #141414;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  letter-spacing: 0.25px;
+  outline: none;
+  position: relative;
+  text-align: center;
+  -webkit-transition: background-color .218s, border-color .218s, box-shadow .218s;
+  transition: background-color .218s, border-color .218s, box-shadow .218s;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.gsi-material-button:hover {
+  background-color: #f1f0ec;
+  border-color: #141414;
+}
+
+.gsi-material-button:active {
+  background-color: #e4e3e0;
+  border-color: #141414;
+}

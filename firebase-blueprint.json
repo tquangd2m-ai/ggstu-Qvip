@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "AppUser": {
+      "title": "Application User Account",
+      "description": "User profile containing authentication keys, sequential configurations, and usage credits balance",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Email address of the account user"
+        },
+        "password": {
+          "type": "string",
+          "description": "User account verification password"
+        },
+        "isAdmin": {
+          "type": "boolean",
+          "description": "Indicates if the user has supervisor/manager permissions"
+        },
+        "credits": {
+          "type": "integer",
+          "description": "Count of available computational execution balance credits"
+        },
+        "initialInput": {
+          "type": "string",
+          "description": "Active source text prompt setup"
+        },
+        "selectedModel": {
+          "type": "string",
+          "description": "Currently chosen Gemini model name"
+        },
+        "stepsJson": {
+          "type": "string",
+          "description": "JSON serialized prompt processing stages list"
+        },
+        "presetsJson": {
+          "type": "string",
+          "description": "JSON serialized workspace template settings collections"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "password", "credits"]
+    },
+    "CreditRequest": {
+      "title": "Credit Refill Order Request",
+      "description": "Log of user credits refill application sent to the workspace administrator",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Requester email address"
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Request refill amount size"
+        },
+        "message": {
+          "type": "string",
+          "description": "Optional motivation explanation message to the operator"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Status marker of request lifecycle process"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "amount", "status"]
+    }
+  },
+  "firestore": {
+    "/app_users/{email}": {
+      "schema": "AppUser",
+      "description": "Active users accounts registry index list"
+    },
+    "/credit_requests/{requestId}": {
+      "schema": "CreditRequest",
+      "description": "Refill operations pending or processed applications"
+    }
+  }
+}
