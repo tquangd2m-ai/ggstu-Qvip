@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Google Flow Auto Downloader",
+  "version": "1.0",
+  "description": "Automatically downloads generated images from Google Flow.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://labs.google/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://labs.google/fx/vi/tools/flow*"],
+      "js": ["content.js"]
+    }
+  ]
+}
